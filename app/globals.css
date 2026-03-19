@@ -1,0 +1,128 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── CSS Theme Variables ─────────────────────── */
+:root {
+  --t-bg:   #080808;
+  --t-alt:  #060606;
+  --t-surf: #0f0f0f;
+  --t-hov:  #141414;
+  --t-bd:   #1a1a1a;
+  --t-bd2:  #2a2a2a;
+  --t-tx:   #f0ede6;
+  --t-tx2:  #888888;
+  --t-tx3:  #555555;
+  --t-tx4:  #333333;
+  --t-tx5:  #1f1f1f;
+  --grid-color: rgba(255, 255, 255, 0.03);
+}
+
+html.light {
+  --t-bg:   #f7f4ef;
+  --t-alt:  #eeebe4;
+  --t-surf: #e5e2db;
+  --t-hov:  #dedad2;
+  --t-bd:   #d0ccc5;
+  --t-bd2:  #bfbbb4;
+  --t-tx:   #0d0d0d;
+  --t-tx2:  #555555;
+  --t-tx3:  #888888;
+  --t-tx4:  #aaaaaa;
+  --t-tx5:  #cccccc;
+  --grid-color: rgba(0, 0, 0, 0.06);
+}
+
+/* ─── Base ────────────────────────────────────── */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--t-bg);
+  color: var(--t-tx);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color 0.35s ease, color 0.25s ease;
+}
+
+/* ─── Custom cursor (pointer devices only) ───── */
+@media (hover: hover) and (pointer: fine) {
+  *, *::before, *::after {
+    cursor: none !important;
+  }
+}
+
+/* ─── Scrollbar ───────────────────────────────── */
+::-webkit-scrollbar { width: 3px; }
+::-webkit-scrollbar-track { background: var(--t-bg); }
+::-webkit-scrollbar-thumb { background: var(--t-bd2); }
+::-webkit-scrollbar-thumb:hover { background: #f5ff00; }
+
+/* ─── Selection ───────────────────────────────── */
+::selection {
+  background: #f5ff00;
+  color: #080808;
+}
+
+/* ─── Scroll animations ───────────────────────── */
+.anim {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.anim.visible { opacity: 1; transform: translateY(0); }
+.anim-delay-1 { transition-delay: 0.08s; }
+.anim-delay-2 { transition-delay: 0.16s; }
+.anim-delay-3 { transition-delay: 0.24s; }
+.anim-delay-4 { transition-delay: 0.32s; }
+.anim-delay-5 { transition-delay: 0.40s; }
+
+/* ─── Ticker ──────────────────────────────────── */
+.ticker-wrap { overflow: hidden; width: 100%; }
+.ticker-inner {
+  display: flex;
+  width: max-content;
+  animation: ticker 28s linear infinite;
+}
+
+/* ─── Grid background ─────────────────────────── */
+.grid-bg {
+  background-image:
+    linear-gradient(to right, var(--grid-color) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-color) 1px, transparent 1px);
+  background-size: 72px 72px;
+}
+
+/* ─── Noise ───────────────────────────────────── */
+.noise::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* ─── Keyframes ───────────────────────────────── */
+@keyframes ticker {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(28px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0; }
+}
